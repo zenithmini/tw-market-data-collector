@@ -6,7 +6,7 @@ Standalone public-source downloader for TWSE and TPEx daily close reports. No tr
 - Three attempts per transient request with timeout and bounded backoff; TPEx historical report first, official OpenAPI fallback only for the requested date.
 - Taipei trading calendar, completed session cutoff at 18:00, explicit holiday override (`DATA_CENTER_CLOSED_DATES`), both markets/date validation, 1,000 TWSE / 700 TPEx minimum distinct valid records, OHLC and duplicate checks.
 - Optional local-only output: normalized snapshot, version 2 manifest, compatible TPEx import file. The output directory should be excluded from version control and never copied into the public repository.
-- Manual GitHub Actions test (or push to main). Automatic recurring schedule intentionally disabled until the trial passes and the original collector can be replaced without duplicate schedules. A private ingestion integration with independent write-only authorization can follow separately.
+- GitHub Actions validates both markets on weekdays at 20:17 Taipei time, or on manual dispatch / push to main. This observation period does not upload quotes or write to the production data center. The trading calendar resolves holidays to the latest completed session. A private ingestion integration with independent write-only authorization can follow separately after validation.
 
 ```sh
 python3 -m unittest discover -s tests -v
