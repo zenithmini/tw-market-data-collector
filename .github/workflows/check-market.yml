@@ -1,5 +1,8 @@
 name: Verify public Taiwan market sources
 on:
+  schedule:
+    # Taipei Mon–Fri 20:17; validation only, no writes to production.
+    - cron: '17 12 * * 1-5'
   workflow_dispatch:
     inputs:
       trading_date:
