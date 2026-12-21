@@ -1,0 +1,32 @@
+name: Verify public Taiwan market sources
+on:
+  workflow_dispatch:
+    inputs:
+      trading_date:
+        description: 'Optional historical trading date (YYYY-MM-DD)'
+        required: false
+        type: string
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: market-source-pilot
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify collector tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Fetch and validate both market sources
+        env:
+          REQUESTED_DATE: ${{ inputs.trading_date }}
+        run: |
+          if [ -n "$REQUESTED_DATE" ]; then
+            python3 collector.py --date "$REQUESTED_DATE"
+          else
+            python3 collector.py
+          fi
